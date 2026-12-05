@@ -1,5 +1,6 @@
 import json
 import os
+import random
 import sqlite3
 import tempfile
 import unittest
@@ -14,6 +15,16 @@ NOW = datetime(2026, 12, 5, 9, 0, tzinfo=scraper.DARWIN_TZ)
 PLANNING_TYPES = scraper.type_descriptions_from(FEEDS["planning_current"])
 
 
+def key_of(notice, source="planning"):
+    exhibition = notice["exhibition"]
+    return scraper.notice_key(
+        source,
+        notice["applicationId"],
+        scraper.parse_exhibition_date(exhibition["formattedStartDate"]),
+        scraper.parse_exhibition_date(exhibition["formattedFinishDate"]),
+    )
+
+
 def by_number(notices):
     return {n["applicationNumber"]: n for n in notices}
 
@@ -21,8 +32,10 @@ def by_number(notices):
 class FakeFeeds:
     """Serves fixture data in place of the live endpoints.
 
-    Archive months return the archive fixture for November 2026 and nothing
-    for any other month. `fail` lists (source, year, month) to raise on.
+    Like the real site, the current feeds give every notice a new random `id`
+    on each request. Archive months return the archive fixture for November
+    2026 and nothing for any other month. `fail` lists (source, year, month)
+    to raise on.
     """
 
     def __init__(self, fail=()):
@@ -33,7 +46,10 @@ class FakeFeeds:
         self.calls.append((url, body))
         for source, urls in scraper.SOURCES.items():
             if url == urls["current"]:
-                return FEEDS[f"{source}_current"]
+                feed = json.loads(json.dumps(FEEDS[f"{source}_current"]))
+                for notice in feed["currentNotices"]:
+                    notice["id"] = random.randrange(10**8, 2 * 10**9)
+                return feed
             if url == urls["archive"]:
                 key = (source, body["year"], body["month"])
                 if key in self.fail:
@@ -56,7 +72,8 @@ class ParseNoticeTest(unittest.TestCase):
         self.assertEqual(row["on_notice_to"], "2026-12-18")
         self.assertEqual(row["consent_authority_formal"], "Development Consent Authority (Alice Springs Division)")
         self.assertTrue(row["info_url"].endswith("notices#/index?referenceNumber=PA2026/0449"))
-        self.assertEqual(json.loads(row["raw_json"])["id"], row["notice_id"])
+        self.assertEqual(row["notice_key"], "planning:125502932:2026-12-04:2026-12-18")
+        self.assertIsNone(row["archive_notice_id"])  # current-feed ids aren't stable
         self.assertEqual(parcels[0]["zone_description"], "Rural Residential")
 
     def test_variations_are_kept(self):
@@ -81,6 +98,14 @@ class ParseNoticeTest(unittest.TestCase):
         row, _, _ = self.parse(by_number(FEEDS["planning_archive"])["PA2009/0281"], status="archived")
         self.assertEqual(row["application_type"], "VE")
         self.assertIsNone(row["application_type_description"])
+
+    def test_repeated_documents_are_counted_once(self):
+        notice = json.loads(json.dumps(by_number(FEEDS["planning_archive"])["PA2010/0357"]))
+        category, docs = next(iter(notice["documents"].items()))
+        notice["documents"][category] = docs + docs + docs
+        row, _, documents = self.parse(notice, status="archived")
+        self.assertEqual(row["document_count"], len(documents))
+        self.assertEqual(len({d["document_id"] for d in documents}), len(documents))
 
     def test_document_urls_are_repaired(self):
         _, _, documents = self.parse(by_number(FEEDS["planning_archive"])["PA2010/0357"], status="archived")
@@ -137,15 +162,40 @@ class RunTest(unittest.TestCase):
 
     def test_one_application_exhibited_twice_gives_two_notices(self):
         scraper.run(fetch=FakeFeeds(), database=self.db, now=NOW)
-        rows = self.query("SELECT notice_id FROM data WHERE application_number = 'PA2024/0002'")
+        rows = self.query("SELECT notice_key FROM data WHERE application_number = 'PA2024/0002'")
         self.assertEqual(len(rows), 2)
 
     def test_child_tables_are_filled(self):
         scraper.run(fetch=FakeFeeds(), database=self.db, now=NOW)
         self.assertGreater(self.query("SELECT COUNT(*) FROM parcels")[0][0], 0)
         self.assertGreater(self.query("SELECT COUNT(*) FROM documents")[0][0], 0)
-        orphans = self.query("SELECT COUNT(*) FROM parcels WHERE notice_id NOT IN (SELECT notice_id FROM data)")
+        mismatched = self.query(
+            "SELECT COUNT(*) FROM data d WHERE document_count != "
+            "(SELECT COUNT(*) FROM documents x WHERE x.notice_key = d.notice_key)")
+        self.assertEqual(mismatched[0][0], 0)
+        orphans = self.query("SELECT COUNT(*) FROM parcels WHERE notice_key NOT IN (SELECT notice_key FROM data)")
         self.assertEqual(orphans[0][0], 0)
+
+    def test_rerun_does_not_duplicate_current_notices(self):
+        scraper.run(fetch=FakeFeeds(), database=self.db, now=NOW)
+        first = self.query("SELECT COUNT(*) FROM data")[0][0]
+        scraper.run(fetch=FakeFeeds(), database=self.db, now=NOW)
+        self.assertEqual(self.query("SELECT COUNT(*) FROM data")[0][0], first)
+        on_exhibition = self.query("SELECT COUNT(*) FROM data WHERE status = 'on_exhibition'")[0][0]
+        self.assertEqual(on_exhibition, len(FEEDS["planning_current"]["currentNotices"]))
+
+    def test_archive_record_replaces_current_row_when_exhibition_ends(self):
+        scraper.run(fetch=FakeFeeds(), database=self.db, now=NOW)
+        ended = json.loads(json.dumps(FEEDS["planning_current"]["currentNotices"][0]))
+        ended["id"] = 987654321
+        shrunk = json.loads(json.dumps(FEEDS))
+        shrunk["planning_current"]["currentNotices"] = shrunk["planning_current"]["currentNotices"][1:]
+        shrunk["planning_archive"] = shrunk["planning_archive"] + [ended]
+        with mock.patch.dict(FEEDS, shrunk):
+            scraper.run(fetch=FakeFeeds(), database=self.db, now=NOW)
+        rows = self.query(
+            "SELECT status, archive_notice_id, first_seen FROM data WHERE application_id = ?", ended["applicationId"])
+        self.assertEqual(rows, [("archived", 987654321, "2026-12-05")])
 
     def test_settled_months_are_not_fetched_again(self):
         scraper.run(fetch=FakeFeeds(), database=self.db, now=NOW)
@@ -169,13 +219,13 @@ class RunTest(unittest.TestCase):
         shrunk["planning_current"]["currentNotices"] = shrunk["planning_current"]["currentNotices"][1:]
         with mock.patch.dict(FEEDS, shrunk):
             scraper.run(fetch=FakeFeeds(), database=self.db, now=later)
-        gone = FEEDS["planning_current"]["currentNotices"][0]["id"]
-        status, info_url = self.query("SELECT status, info_url FROM data WHERE notice_id = ?", gone)[0]
+        gone = key_of(FEEDS["planning_current"]["currentNotices"][0])
+        status, info_url = self.query("SELECT status, info_url FROM data WHERE notice_key = ?", gone)[0]
         self.assertEqual(status, "archived")
         self.assertEqual(info_url, scraper.SOURCES["planning"]["archive_page"])
         first_seen, last_seen = self.query(
-            "SELECT first_seen, last_seen FROM data WHERE notice_id = ?",
-            FEEDS["planning_current"]["currentNotices"][1]["id"],
+            "SELECT first_seen, last_seen FROM data WHERE notice_key = ?",
+            key_of(FEEDS["planning_current"]["currentNotices"][1]),
         )[0]
         self.assertEqual((first_seen, last_seen), ("2026-12-05", "2026-12-20"))
 

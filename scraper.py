@@ -18,9 +18,8 @@ month. A notice on exhibition right now is only in the current feed; once its
 exhibition ends it appears in the archive for each month it spanned.
 
 All four return the same notice shape, so one parser handles them. This
-scraper keeps every notice, of every application type, keyed on the notice
-`id`: one application can be exhibited more than once (for example after a
-variation), and each exhibition is its own notice.
+scraper keeps every notice, of every application type, one row per
+exhibition. See notice_key() for why the feed's own `id` can't be the key.
 """
 
 import json
@@ -67,11 +66,12 @@ REQUEST_PAUSE_SECONDS = 0.5
 # depending on tzdata being installed in the build image.
 DARWIN_TZ = timezone(timedelta(hours=9, minutes=30))
 
-# Types the feeds' own appTypes lists leave out. Meaning not published.
-EXTRA_TYPE_DESCRIPTIONS = {"VE": None}
+# Types found in the archive that the feeds' own appTypes lists leave out.
+# The site doesn't say what they stand for.
+EXTRA_TYPE_DESCRIPTIONS = {"AL": None, "CC": None, "V": None, "VE": None}
 
 NOTICE_COLUMNS = [
-    "notice_id", "application_number", "application_id", "draft_id",
+    "notice_key", "archive_notice_id", "application_number", "application_id", "draft_id",
     "source", "status", "application_type", "application_type_description",
     "description", "variations", "assessment_category", "address", "suburbs",
     "land_description", "consent_authority", "consent_authority_formal",
@@ -81,19 +81,20 @@ NOTICE_COLUMNS = [
     "last_seen", "raw_json",
 ]
 PARCEL_COLUMNS = [
-    "notice_id", "seq", "par_id", "land_description", "property_name",
+    "notice_key", "seq", "par_id", "land_description", "property_name",
     "street_number", "street_name", "street_type", "suburb", "address",
     "zone_code", "zone_description", "region", "overlays",
 ]
 DOCUMENT_COLUMNS = [
-    "notice_id", "document_id", "application_id", "category", "name",
+    "notice_key", "document_id", "application_id", "category", "name",
     "status", "url",
 ]
 ARCHIVE_MONTH_COLUMNS = ["source", "year", "month", "notice_count", "fetched_at", "settled"]
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS data (
-    notice_id INTEGER PRIMARY KEY, application_number TEXT, application_id INTEGER,
+    notice_key TEXT PRIMARY KEY, archive_notice_id INTEGER, application_number TEXT,
+    application_id INTEGER,
     draft_id INTEGER, source TEXT, status TEXT, application_type TEXT,
     application_type_description TEXT, description TEXT, variations TEXT,
     assessment_category TEXT, address TEXT, suburbs TEXT, land_description TEXT,
@@ -105,14 +106,14 @@ CREATE TABLE IF NOT EXISTS data (
 );
 CREATE INDEX IF NOT EXISTS data_application_number ON data (application_number);
 CREATE TABLE IF NOT EXISTS parcels (
-    notice_id INTEGER, seq INTEGER, par_id INTEGER, land_description TEXT,
+    notice_key TEXT, seq INTEGER, par_id INTEGER, land_description TEXT,
     property_name TEXT, street_number TEXT, street_name TEXT, street_type TEXT,
     suburb TEXT, address TEXT, zone_code TEXT, zone_description TEXT, region INTEGER,
-    overlays TEXT, PRIMARY KEY (notice_id, seq)
+    overlays TEXT, PRIMARY KEY (notice_key, seq)
 );
 CREATE TABLE IF NOT EXISTS documents (
-    notice_id INTEGER, document_id INTEGER, application_id INTEGER, category TEXT,
-    name TEXT, status TEXT, url TEXT, PRIMARY KEY (notice_id, document_id)
+    notice_key TEXT, document_id INTEGER, application_id INTEGER, category TEXT,
+    name TEXT, status TEXT, url TEXT, PRIMARY KEY (notice_key, document_id)
 );
 CREATE TABLE IF NOT EXISTS archive_months (
     source TEXT, year INTEGER, month INTEGER, notice_count INTEGER,
@@ -202,9 +203,9 @@ def info_url(source, status, application_number):
     return pages["archive_page"]
 
 
-def parse_parcel(notice_id, seq, parcel):
+def parse_parcel(notice_key, seq, parcel):
     return {
-        "notice_id": notice_id,
+        "notice_key": notice_key,
         "seq": seq,
         "par_id": parcel.get("parId"),
         "land_description": clean(parcel.get("landDescription")) or None,
@@ -221,9 +222,9 @@ def parse_parcel(notice_id, seq, parcel):
     }
 
 
-def parse_document(notice_id, document):
+def parse_document(notice_key, document):
     return {
-        "notice_id": notice_id,
+        "notice_key": notice_key,
         "document_id": document.get("id"),
         "application_id": document.get("proposalId"),
         "category": clean(document.get("category")) or None,
@@ -233,9 +234,22 @@ def parse_document(notice_id, document):
     }
 
 
+def notice_key(source, application_id, on_notice_from, on_notice_to):
+    """Identify one exhibition of one application.
+
+    The feed's `id` can't be used: the current feeds generate a new one on
+    every request, and only the archive's ids are stable. `applicationId`
+    is stable in both, but one application can be exhibited more than once,
+    and an exhibition that is extended appears in the archive twice with the
+    same start and different finish dates. So the key is the application
+    plus the exhibition period, which also matches a current notice to its
+    archive record once its exhibition ends.
+    """
+    return f"{source}:{application_id}:{on_notice_from}:{on_notice_to}"
+
+
 def parse_notice(notice, source, status, type_descriptions):
     """Split one feed notice into (data row, parcel rows, document rows)."""
-    notice_id = notice["id"]
     parcels = notice.get("parcelDetails") or []
     # Prefer the first parcel with a real street address for `address`.
     ordered = sorted(parcels, key=lambda p: not has_street_address(p))
@@ -245,9 +259,14 @@ def parse_notice(notice, source, status, type_descriptions):
     documents = [d for docs in (notice.get("documents") or {}).values() for d in docs or []]
     application_number = clean(notice.get("applicationNumber"))
     application_type = clean(notice.get("applicationType"))
+    on_notice_from = parse_exhibition_date(exhibition.get("formattedStartDate"))
+    on_notice_to = parse_exhibition_date(exhibition.get("formattedFinishDate"))
+    key = notice_key(source, notice.get("applicationId"), on_notice_from, on_notice_to)
 
     row = {
-        "notice_id": notice_id,
+        "notice_key": key,
+        # Only archive ids are stable; current-feed ids change per request.
+        "archive_notice_id": notice.get("id") if status == "archived" else None,
         "application_number": application_number,
         "application_id": notice.get("applicationId"),
         "draft_id": notice.get("draftId"),
@@ -264,20 +283,23 @@ def parse_notice(notice, source, status, type_descriptions):
         "consent_authority": clean(authority.get("consentAuthority")) or None,
         "consent_authority_formal": clean(authority.get("consentAuthorityFormal")) or None,
         "applicants": join(a.get("name") for a in notice.get("applicants") or []),
-        "on_notice_from": parse_exhibition_date(exhibition.get("formattedStartDate")),
-        "on_notice_to": parse_exhibition_date(exhibition.get("formattedFinishDate")),
+        "on_notice_from": on_notice_from,
+        "on_notice_to": on_notice_to,
         "info_url": info_url(source, status, application_number),
         "parcel_overlays": join(notice.get("parcelOverlays")),
         "regional_land_use_plans": join(notice.get("regionalLandUsePlans")),
         "sub_regional_land_use_plans": join(notice.get("subRegionalLandUsePlans")),
         "area_plans": join(notice.get("areaPlans")),
         "proposed_zones": json.dumps(notice["proposedZones"]) if notice.get("proposedZones") else None,
-        "document_count": len(documents),
+        "document_count": None,  # set below, after de-duplication
         "raw_json": json.dumps(notice, sort_keys=True),
     }
-    parcel_rows = [parse_parcel(notice_id, seq, p) for seq, p in enumerate(parcels)]
-    # A notice can list the same document under two categories.
-    document_rows = list({d["document_id"]: d for d in (parse_document(notice_id, d) for d in documents)}.values())
+    parcel_rows = [parse_parcel(key, seq, p) for seq, p in enumerate(parcels)]
+    # The feed often repeats a document several times within its category,
+    # identical down to the id (about 45,000 entries for 8,800 documents
+    # across the archive), so keep one row per document id.
+    document_rows = list({d["document_id"]: d for d in (parse_document(key, d) for d in documents)}.values())
+    row["document_count"] = len(document_rows)
     return row, parcel_rows, document_rows
 
 
@@ -302,18 +324,18 @@ def upsert(connection, table, columns, rows, key, keep=()):
 
 
 def save_notices(connection, notices, source, status, type_descriptions, today):
-    """Save a batch of feed notices. Returns the set of notice ids saved."""
+    """Save a batch of feed notices. Returns the set of notice keys saved."""
     saved = set()
     for notice in notices:
         row, parcels, documents = parse_notice(notice, source, status, type_descriptions)
         row["first_seen"] = row["last_seen"] = today
         # first_seen records when this scraper first saw the notice.
-        upsert(connection, "data", NOTICE_COLUMNS, [row], ["notice_id"], keep=["first_seen"])
-        connection.execute("DELETE FROM parcels WHERE notice_id = ?", (row["notice_id"],))
-        connection.execute("DELETE FROM documents WHERE notice_id = ?", (row["notice_id"],))
-        upsert(connection, "parcels", PARCEL_COLUMNS, parcels, ["notice_id", "seq"])
-        upsert(connection, "documents", DOCUMENT_COLUMNS, documents, ["notice_id", "document_id"])
-        saved.add(row["notice_id"])
+        upsert(connection, "data", NOTICE_COLUMNS, [row], ["notice_key"], keep=["first_seen"])
+        connection.execute("DELETE FROM parcels WHERE notice_key = ?", (row["notice_key"],))
+        connection.execute("DELETE FROM documents WHERE notice_key = ?", (row["notice_key"],))
+        upsert(connection, "parcels", PARCEL_COLUMNS, parcels, ["notice_key", "seq"])
+        upsert(connection, "documents", DOCUMENT_COLUMNS, documents, ["notice_key", "document_id"])
+        saved.add(row["notice_key"])
     return saved
 
 
@@ -387,20 +409,20 @@ def scrape_source(connection, source, fetch, now, full_refresh=False):
         raise RuntimeError(f"{source}: unexpected feed shape, keys {sorted(feed)}")
     types = type_descriptions_from(feed)
     with connection:
-        current_ids = save_notices(
+        current_keys = save_notices(
             connection, feed["currentNotices"], source, "on_exhibition", types, now.date().isoformat()
         )
-    print(f"{source}: {len(current_ids)} notices on exhibition")
+    print(f"{source}: {len(current_keys)} notices on exhibition")
 
     failures = scrape_archive(connection, source, fetch, now, types, full_refresh)
 
     # Anything listed as on exhibition before, but not now, has finished.
     with connection:
-        placeholders = ", ".join("?" for _ in current_ids) or "NULL"
+        placeholders = ", ".join("?" for _ in current_keys) or "NULL"
         connection.execute(
             f"UPDATE data SET status = 'archived', info_url = ? WHERE source = ? "
-            f"AND status = 'on_exhibition' AND notice_id NOT IN ({placeholders})",
-            [urls["archive_page"], source, *current_ids],
+            f"AND status = 'on_exhibition' AND notice_key NOT IN ({placeholders})",
+            [urls["archive_page"], source, *current_keys],
         )
     return failures
 

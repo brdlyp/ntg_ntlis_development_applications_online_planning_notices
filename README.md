@@ -2,7 +2,7 @@
 
 A [morph.io](https://morph.io) scraper for the Northern Territory Government's [Development Applications Online](https://www.ntlis.nt.gov.au/planning-notices-online/notices#/index) notices. It captures every notice the site publishes, current and archived:
 
-- **Planning notices**, all application types: development (`D`), subdivision (`S`), planning scheme amendment (`PS`), exceptional development permit (`ED`), concurrent application (`CA`), and `VE`, a type that appears in the archive but not in the site's own type list.
+- **Planning notices**, all application types: development (`D`), subdivision (`S`), planning scheme amendment (`PS`), exceptional development permit (`ED`) and concurrent application (`CA`). The archive also holds `V`, `VE`, `CC` and `AL` notices. Those types are missing from the site's own type list, which doesn't say what they stand for, so `application_type_description` is empty for them.
 - **Pastoral notices**: pastoral land clearing (`PLC`) and non-pastoral use (`NPU`).
 
 ## How the site works
@@ -28,11 +28,14 @@ All four endpoints return the same notice structure. The app also has archive se
 
 ### `data`: one row per notice
 
-Keyed on `notice_id`, not the application number. One application can be exhibited more than once, for example after a variation, and each exhibition is a separate notice.
+One row per exhibition, keyed on `notice_key`, which combines the source, the application's `applicationId` and the exhibition dates (e.g. `planning:125502932:2026-12-04:2026-12-18`).
+
+The feed's own notice `id` can't be the key. The current feeds generate a new `id` on every request, so it would add duplicate rows each run; only the archive's ids are stable. The application number isn't unique either: one application can be exhibited more than once, parallel applications can share a number, and an extended exhibition appears in the archive twice with different finish dates. The key also lets the archive record take over a notice's row once its exhibition ends.
 
 | Column | Notes |
 | - | - |
-| `notice_id` | The notice's `id` in the feed |
+| `notice_key` | See above |
+| `archive_notice_id` | The archive's stable `id` for the notice. Empty while the notice is on exhibition. |
 | `application_number` | e.g. `PA2026/0449` (planning) or `PL2026/0009` (pastoral). Not unique. |
 | `application_id`, `draft_id` | Internal NTLIS ids |
 | `source` | `planning` or `pastoral` |
@@ -54,11 +57,11 @@ Keyed on `notice_id`, not the application number. One application can be exhibit
 
 ### `parcels`
 
-One row per land parcel per notice: legal description, property name, street address, locality, zoning and overlays. Joins to `data` on `notice_id`.
+One row per land parcel per notice: legal description, property name, street address, locality, zoning and overlays. Joins to `data` on `notice_key`.
 
 ### `documents`
 
-One row per document per notice: category, file name and URL. The feed's document links point at `https://localhost/...`, a bug on the site's side, so they are rewritten to the working `https://www.ntlis.nt.gov.au/ilis/planningPopup/lta.dar.viewDocument/...` path. The documents themselves are not downloaded.
+One row per document per notice, joined to `data` on `notice_key`: category, file name and URL. The feed often lists the same document several times, identical down to its id (about 45,000 entries for 8,800 documents), so each document is stored once. The feed's document links point at `https://localhost/...`, a bug on the site's side, so they are rewritten to the working `https://www.ntlis.nt.gov.au/ilis/planningPopup/lta.dar.viewDocument/...` path. The documents themselves are not downloaded.
 
 ### `archive_months`
 
