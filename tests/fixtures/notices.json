@@ -1,0 +1,395 @@
+{
+ "currentNotices": [
+  {
+   "id": 1088206806,
+   "draftId": 125451668,
+   "applicationId": 125501018,
+   "applicationNumber": "PA2026/0445",
+   "variations": [],
+   "purpose": "Subdivision to create 12 lots",
+   "applicationType": "S",
+   "assessmentCategory": "Impact Assessment",
+   "projectOfficer": null,
+   "parcelDetails": [
+    {
+     "id": 1,
+     "parId": 9023450,
+     "landDescription": "N.T. Portion  07155",
+     "propertyName": null,
+     "streetNumber": 8837,
+     "streetName": "STUART",
+     "streetType": "HWY ",
+     "suburb": "EMUNGALAN",
+     "townPlanZoneCode": "LI    ",
+     "townPlanZoneDescription": "Light Industry",
+     "region": 42,
+     "strategicFramework": {
+      "regionalLandUsePlan": "Katherine Land Use Plan",
+      "subRegionalLandUsePlan": null,
+      "areaPlan": null
+     },
+     "parcelOverlays": [
+      {
+       "id": "CNV99447",
+       "type": "CNV - Clearing of Native Vegetation"
+      }
+     ]
+    },
+    {
+     "id": 3,
+     "parId": 9014050,
+     "landDescription": "N.T. Portion  06876",
+     "propertyName": null,
+     "streetNumber": 63,
+     "streetName": "EMUNGALAN",
+     "streetType": "RD  ",
+     "suburb": "EMUNGALAN",
+     "townPlanZoneCode": "LI    ",
+     "townPlanZoneDescription": "Light Industry",
+     "region": 42,
+     "strategicFramework": {
+      "regionalLandUsePlan": "Katherine Land Use Plan",
+      "subRegionalLandUsePlan": null,
+      "areaPlan": null
+     },
+     "parcelOverlays": [
+      {
+       "id": "LADR83686",
+       "type": "LADR - Land Adjacent to Designated Roads"
+      }
+     ]
+    }
+   ],
+   "documents": {},
+   "areaPlans": [
+    null
+   ],
+   "regionalLandUsePlans": [
+    "Katherine Land Use Plan"
+   ],
+   "subRegionalLandUsePlans": [
+    null
+   ],
+   "parcelOverlays": [
+    "LADR - Land Adjacent to Designated Roads",
+    "CNV - Clearing of Native Vegetation"
+   ],
+   "proposedZones": [],
+   "pastoralApplication": false,
+   "exhibition": {
+    "formattedStartDate": "Friday, 4 December 2026",
+    "formattedFinishDate": "Friday, 18 December 2026"
+   },
+   "consentAuthority": {
+    "consentAuthority": "Katherine",
+    "consentAuthorityFormal": "Development Consent Authority (Katherine Division)"
+   },
+   "applicants": [],
+   "office": null
+  },
+  {
+   "id": 1163836744,
+   "draftId": 125356096,
+   "applicationId": 125481390,
+   "applicationNumber": "PA2026/0443",
+   "variations": [
+    "Minimum Lot Size"
+   ],
+   "purpose": "Subdivision to create 2 lots",
+   "applicationType": "S",
+   "assessmentCategory": "Impact Assessment",
+   "projectOfficer": null,
+   "parcelDetails": [
+    {
+     "id": 1,
+     "parId": 695002905,
+     "landDescription": "Section 02905 Hundred of Strangways",
+     "propertyName": null,
+     "streetNumber": 55,
+     "streetName": "BURDENS CREEK",
+     "streetType": "RD  ",
+     "suburb": "VIRGINIA",
+     "townPlanZoneCode": "RL    ",
+     "townPlanZoneDescription": "Rural Living",
+     "region": 22,
+     "strategicFramework": {
+      "regionalLandUsePlan": "Darwin Regional Land Use Plan",
+      "subRegionalLandUsePlan": "Litchfield Subregional Land Use Plan",
+      "areaPlan": null
+     },
+     "parcelOverlays": [
+      {
+       "id": "CNV31240",
+       "type": "CNV - Clearing of Native Vegetation"
+      }
+     ]
+    }
+   ],
+   "documents": {},
+   "areaPlans": [
+    null
+   ],
+   "regionalLandUsePlans": [
+    "Darwin Regional Land Use Plan"
+   ],
+   "subRegionalLandUsePlans": [
+    "Litchfield Subregional Land Use Plan"
+   ],
+   "parcelOverlays": [
+    "CNV - Clearing of Native Vegetation"
+   ],
+   "proposedZones": [],
+   "pastoralApplication": false,
+   "exhibition": {
+    "formattedStartDate": "Friday, 4 December 2026",
+    "formattedFinishDate": "Friday, 18 December 2026"
+   },
+   "consentAuthority": {
+    "consentAuthority": "Litchfield",
+    "consentAuthorityFormal": "Development Consent Authority (Litchfield Division)"
+   },
+   "applicants": [],
+   "office": null
+  },
+  {
+   "id": 1776907698,
+   "draftId": 125451355,
+   "applicationId": 125514313,
+   "applicationNumber": "PA2026/0452",
+   "variations": [
+    "Building Height",
+    "Car Parking"
+   ],
+   "purpose": "Transport terminal and Demountable structures, with ancillary Shop, Office and Rooming Accommodation",
+   "applicationType": "D",
+   "assessmentCategory": "Impact Assessment",
+   "projectOfficer": null,
+   "parcelDetails": [
+    {
+     "id": 1,
+     "parId": 1647,
+     "landDescription": "N.T. Portion  01647",
+     "propertyName": null,
+     "streetNumber": 0,
+     "streetName": " ",
+     "streetType": "    ",
+     "suburb": "EAST ARNHEM",
+     "townPlanZoneCode": "NOZONE",
+     "townPlanZoneDescription": "No town plan zone applies",
+     "region": 33,
+     "strategicFramework": {
+      "regionalLandUsePlan": null,
+      "subRegionalLandUsePlan": null,
+      "areaPlan": "Milingimbi Area Plan"
+     },
+     "parcelOverlays": [
+      {
+       "id": "CNV125048",
+       "type": "CNV - Clearing of Native Vegetation"
+      }
+     ]
+    },
+    {
+     "id": 11,
+     "parId": 9061167,
+     "landDescription": "Administrative Lot 00675 Townsite of Galiwinku",
+     "propertyName": null,
+     "streetNumber": 0,
+     "streetName": " ",
+     "streetType": "    ",
+     "suburb": "GALIWINKU",
+     "townPlanZoneCode": "      ",
+     "townPlanZoneDescription": "No value",
+     "region": 33,
+     "strategicFramework": {
+      "regionalLandUsePlan": null,
+      "subRegionalLandUsePlan": null,
+      "areaPlan": null
+     },
+     "parcelOverlays": []
+    }
+   ],
+   "documents": {},
+   "areaPlans": [
+    null,
+    "Milingimbi Area Plan"
+   ],
+   "regionalLandUsePlans": [
+    null
+   ],
+   "subRegionalLandUsePlans": [
+    null
+   ],
+   "parcelOverlays": [
+    "CNV - Clearing of Native Vegetation"
+   ],
+   "proposedZones": [],
+   "pastoralApplication": false,
+   "exhibition": {
+    "formattedStartDate": "Friday, 4 December 2026",
+    "formattedFinishDate": "Friday, 18 December 2026"
+   },
+   "consentAuthority": {
+    "consentAuthority": "Minister - Northern Rural",
+    "consentAuthorityFormal": "Minister for Lands, Planning and Environment"
+   },
+   "applicants": [],
+   "office": null
+  },
+  {
+   "id": 1890570801,
+   "draftId": 123619501,
+   "applicationId": 123627157,
+   "applicationNumber": "PA2026/0155",
+   "variations": [
+    "Car Parking"
+   ],
+   "purpose": "Change of use from office to medical clinic (Dental)",
+   "applicationType": "D",
+   "assessmentCategory": "Merit Assessment",
+   "projectOfficer": null,
+   "parcelDetails": [
+    {
+     "id": 1,
+     "parId": 10007576,
+     "landDescription": "Lot 07576 Town of Alice Springs",
+     "propertyName": null,
+     "streetNumber": 12,
+     "streetName": "GREGORY",
+     "streetType": "TCE ",
+     "suburb": "ALICE SPRINGS",
+     "townPlanZoneCode": "CB    ",
+     "townPlanZoneDescription": "Central Business",
+     "region": 10,
+     "strategicFramework": {
+      "regionalLandUsePlan": "Alice Springs Regional Land Use Plan",
+      "subRegionalLandUsePlan": null,
+      "areaPlan": "Central Alice Springs Area Plan_"
+     },
+     "parcelOverlays": [
+      {
+       "id": "LSF2",
+       "type": "LSF - Land Subject to Flooding"
+      }
+     ]
+    }
+   ],
+   "documents": {},
+   "areaPlans": [
+    "Central Alice Springs Area Plan_"
+   ],
+   "regionalLandUsePlans": [
+    "Alice Springs Regional Land Use Plan"
+   ],
+   "subRegionalLandUsePlans": [
+    null
+   ],
+   "parcelOverlays": [
+    "LSF - Land Subject to Flooding"
+   ],
+   "proposedZones": [],
+   "pastoralApplication": false,
+   "exhibition": {
+    "formattedStartDate": "Friday, 27 November 2026",
+    "formattedFinishDate": "Friday, 11 December 2026"
+   },
+   "consentAuthority": {
+    "consentAuthority": "Alice Springs",
+    "consentAuthorityFormal": "Development Consent Authority (Alice Springs Division)"
+   },
+   "applicants": [],
+   "office": null
+  },
+  {
+   "id": 461063745,
+   "draftId": 125460548,
+   "applicationId": 125502932,
+   "applicationNumber": "PA2026/0449",
+   "variations": [],
+   "purpose": "Subdivision to create 2 lots",
+   "applicationType": "S",
+   "assessmentCategory": "Impact Assessment",
+   "projectOfficer": null,
+   "parcelDetails": [
+    {
+     "id": 1,
+     "parId": 10008009,
+     "landDescription": "Lot 08009 Town of Alice Springs",
+     "propertyName": null,
+     "streetNumber": 205,
+     "streetName": "ROSS",
+     "streetType": "HWY ",
+     "suburb": "ROSS",
+     "townPlanZoneCode": "RR    ",
+     "townPlanZoneDescription": "Rural Residential",
+     "region": 10,
+     "strategicFramework": {
+      "regionalLandUsePlan": "Alice Springs Regional Land Use Plan",
+      "subRegionalLandUsePlan": null,
+      "areaPlan": null
+     },
+     "parcelOverlays": [
+      {
+       "id": "CNV48102",
+       "type": "CNV - Clearing of Native Vegetation"
+      }
+     ]
+    }
+   ],
+   "documents": {},
+   "areaPlans": [
+    null
+   ],
+   "regionalLandUsePlans": [
+    "Alice Springs Regional Land Use Plan"
+   ],
+   "subRegionalLandUsePlans": [
+    null
+   ],
+   "parcelOverlays": [
+    "CNV - Clearing of Native Vegetation"
+   ],
+   "proposedZones": [],
+   "pastoralApplication": false,
+   "exhibition": {
+    "formattedStartDate": "Friday, 4 December 2026",
+    "formattedFinishDate": "Friday, 18 December 2026"
+   },
+   "consentAuthority": {
+    "consentAuthority": "Alice Springs",
+    "consentAuthorityFormal": "Development Consent Authority (Alice Springs Division)"
+   },
+   "applicants": [],
+   "office": null
+  },
+  {
+   "id": 546176508,
+   "draftId": 124656529,
+   "applicationId": 124656582,
+   "applicationNumber": "PA2026/0310",
+   "variations": [],
+   "purpose": "Proposed amendment to the NT Planning Scheme 2020 to introduce a new definition and requirements for 'supported accommodation' and amend the current definitions and requirements for 'dwelling-community residence' and 'residential care facility'",
+   "applicationType": "PS",
+   "assessmentCategory": "Not Applicable",
+   "projectOfficer": null,
+   "parcelDetails": [],
+   "documents": {},
+   "areaPlans": [],
+   "regionalLandUsePlans": [],
+   "subRegionalLandUsePlans": [],
+   "parcelOverlays": [],
+   "proposedZones": [],
+   "pastoralApplication": false,
+   "exhibition": {
+    "formattedStartDate": "Friday, 13 November 2026",
+    "formattedFinishDate": "Friday, 11 December 2026"
+   },
+   "consentAuthority": {
+    "consentAuthority": "Minister - Other",
+    "consentAuthorityFormal": "Minister for Lands, Planning and Environment"
+   },
+   "applicants": [],
+   "office": null
+  }
+ ]
+}
