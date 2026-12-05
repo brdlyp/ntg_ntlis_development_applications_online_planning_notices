@@ -1,0 +1,5 @@
+# The scraper uses only the Python standard library.
+#
+# This file must exist even though it lists nothing: if it is missing, morph.io
+# inserts its own default requirements.txt, which pins dozens of Python 2 era
+# packages that will not install on Python 3.
