@@ -1,0 +1,947 @@
+{
+ "planning_current": {
+  "appTypes": [
+   {
+    "type": "D",
+    "description": "Development",
+    "allAppCount": 0
+   },
+   {
+    "type": "S",
+    "description": "Subdivision",
+    "allAppCount": 0
+   },
+   {
+    "type": "PS",
+    "description": "Planning Scheme Amendment",
+    "allAppCount": 0
+   },
+   {
+    "type": "ED",
+    "description": "Exceptional Development",
+    "allAppCount": 0
+   },
+   {
+    "type": "CA",
+    "description": "Concurrent Application",
+    "allAppCount": 0
+   }
+  ],
+  "currentNotices": [
+   {
+    "id": 1088206806,
+    "draftId": 125451668,
+    "applicationId": 125501018,
+    "applicationNumber": "PA2026/0445",
+    "variations": [],
+    "purpose": "Subdivision to create 12 lots",
+    "applicationType": "S",
+    "assessmentCategory": "Impact Assessment",
+    "projectOfficer": null,
+    "parcelDetails": [
+     {
+      "id": 1,
+      "parId": 9023450,
+      "landDescription": "N.T. Portion  07155",
+      "propertyName": null,
+      "streetNumber": 8837,
+      "streetName": "STUART",
+      "streetType": "HWY ",
+      "suburb": "EMUNGALAN",
+      "townPlanZoneCode": "LI    ",
+      "townPlanZoneDescription": "Light Industry",
+      "region": 42,
+      "strategicFramework": {
+       "regionalLandUsePlan": "Katherine Land Use Plan",
+       "subRegionalLandUsePlan": null,
+       "areaPlan": null
+      },
+      "parcelOverlays": [
+       {
+        "id": "CNV99447",
+        "type": "CNV - Clearing of Native Vegetation"
+       }
+      ]
+     },
+     {
+      "id": 3,
+      "parId": 9014050,
+      "landDescription": "N.T. Portion  06876",
+      "propertyName": null,
+      "streetNumber": 63,
+      "streetName": "EMUNGALAN",
+      "streetType": "RD  ",
+      "suburb": "EMUNGALAN",
+      "townPlanZoneCode": "LI    ",
+      "townPlanZoneDescription": "Light Industry",
+      "region": 42,
+      "strategicFramework": {
+       "regionalLandUsePlan": "Katherine Land Use Plan",
+       "subRegionalLandUsePlan": null,
+       "areaPlan": null
+      },
+      "parcelOverlays": [
+       {
+        "id": "LADR83686",
+        "type": "LADR - Land Adjacent to Designated Roads"
+       }
+      ]
+     }
+    ],
+    "documents": {},
+    "areaPlans": [
+     null
+    ],
+    "regionalLandUsePlans": [
+     "Katherine Land Use Plan"
+    ],
+    "subRegionalLandUsePlans": [
+     null
+    ],
+    "parcelOverlays": [
+     "LADR - Land Adjacent to Designated Roads",
+     "CNV - Clearing of Native Vegetation"
+    ],
+    "proposedZones": [],
+    "pastoralApplication": false,
+    "exhibition": {
+     "formattedStartDate": "Friday, 4 December 2026",
+     "formattedFinishDate": "Friday, 18 December 2026"
+    },
+    "consentAuthority": {
+     "consentAuthority": "Katherine",
+     "consentAuthorityFormal": "Development Consent Authority (Katherine Division)"
+    },
+    "applicants": [],
+    "office": null
+   },
+   {
+    "id": 1163836744,
+    "draftId": 125356096,
+    "applicationId": 125481390,
+    "applicationNumber": "PA2026/0443",
+    "variations": [
+     "Minimum Lot Size"
+    ],
+    "purpose": "Subdivision to create 2 lots",
+    "applicationType": "S",
+    "assessmentCategory": "Impact Assessment",
+    "projectOfficer": null,
+    "parcelDetails": [
+     {
+      "id": 1,
+      "parId": 695002905,
+      "landDescription": "Section 02905 Hundred of Strangways",
+      "propertyName": null,
+      "streetNumber": 55,
+      "streetName": "BURDENS CREEK",
+      "streetType": "RD  ",
+      "suburb": "VIRGINIA",
+      "townPlanZoneCode": "RL    ",
+      "townPlanZoneDescription": "Rural Living",
+      "region": 22,
+      "strategicFramework": {
+       "regionalLandUsePlan": "Darwin Regional Land Use Plan",
+       "subRegionalLandUsePlan": "Litchfield Subregional Land Use Plan",
+       "areaPlan": null
+      },
+      "parcelOverlays": [
+       {
+        "id": "CNV31240",
+        "type": "CNV - Clearing of Native Vegetation"
+       }
+      ]
+     }
+    ],
+    "documents": {},
+    "areaPlans": [
+     null
+    ],
+    "regionalLandUsePlans": [
+     "Darwin Regional Land Use Plan"
+    ],
+    "subRegionalLandUsePlans": [
+     "Litchfield Subregional Land Use Plan"
+    ],
+    "parcelOverlays": [
+     "CNV - Clearing of Native Vegetation"
+    ],
+    "proposedZones": [],
+    "pastoralApplication": false,
+    "exhibition": {
+     "formattedStartDate": "Friday, 4 December 2026",
+     "formattedFinishDate": "Friday, 18 December 2026"
+    },
+    "consentAuthority": {
+     "consentAuthority": "Litchfield",
+     "consentAuthorityFormal": "Development Consent Authority (Litchfield Division)"
+    },
+    "applicants": [],
+    "office": null
+   },
+   {
+    "id": 1776907698,
+    "draftId": 125451355,
+    "applicationId": 125514313,
+    "applicationNumber": "PA2026/0452",
+    "variations": [
+     "Building Height",
+     "Car Parking"
+    ],
+    "purpose": "Transport terminal and Demountable structures, with ancillary Shop, Office and Rooming Accommodation",
+    "applicationType": "D",
+    "assessmentCategory": "Impact Assessment",
+    "projectOfficer": null,
+    "parcelDetails": [
+     {
+      "id": 1,
+      "parId": 1647,
+      "landDescription": "N.T. Portion  01647",
+      "propertyName": null,
+      "streetNumber": 0,
+      "streetName": " ",
+      "streetType": "    ",
+      "suburb": "EAST ARNHEM",
+      "townPlanZoneCode": "NOZONE",
+      "townPlanZoneDescription": "No town plan zone applies",
+      "region": 33,
+      "strategicFramework": {
+       "regionalLandUsePlan": null,
+       "subRegionalLandUsePlan": null,
+       "areaPlan": "Milingimbi Area Plan"
+      },
+      "parcelOverlays": [
+       {
+        "id": "CNV125048",
+        "type": "CNV - Clearing of Native Vegetation"
+       }
+      ]
+     },
+     {
+      "id": 11,
+      "parId": 9061167,
+      "landDescription": "Administrative Lot 00675 Townsite of Galiwinku",
+      "propertyName": null,
+      "streetNumber": 0,
+      "streetName": " ",
+      "streetType": "    ",
+      "suburb": "GALIWINKU",
+      "townPlanZoneCode": "      ",
+      "townPlanZoneDescription": "No value",
+      "region": 33,
+      "strategicFramework": {
+       "regionalLandUsePlan": null,
+       "subRegionalLandUsePlan": null,
+       "areaPlan": null
+      },
+      "parcelOverlays": []
+     }
+    ],
+    "documents": {},
+    "areaPlans": [
+     null,
+     "Milingimbi Area Plan"
+    ],
+    "regionalLandUsePlans": [
+     null
+    ],
+    "subRegionalLandUsePlans": [
+     null
+    ],
+    "parcelOverlays": [
+     "CNV - Clearing of Native Vegetation"
+    ],
+    "proposedZones": [],
+    "pastoralApplication": false,
+    "exhibition": {
+     "formattedStartDate": "Friday, 4 December 2026",
+     "formattedFinishDate": "Friday, 18 December 2026"
+    },
+    "consentAuthority": {
+     "consentAuthority": "Minister - Northern Rural",
+     "consentAuthorityFormal": "Minister for Lands, Planning and Environment"
+    },
+    "applicants": [],
+    "office": null
+   },
+   {
+    "id": 1890570801,
+    "draftId": 123619501,
+    "applicationId": 123627157,
+    "applicationNumber": "PA2026/0155",
+    "variations": [
+     "Car Parking"
+    ],
+    "purpose": "Change of use from office to medical clinic (Dental)",
+    "applicationType": "D",
+    "assessmentCategory": "Merit Assessment",
+    "projectOfficer": null,
+    "parcelDetails": [
+     {
+      "id": 1,
+      "parId": 10007576,
+      "landDescription": "Lot 07576 Town of Alice Springs",
+      "propertyName": null,
+      "streetNumber": 12,
+      "streetName": "GREGORY",
+      "streetType": "TCE ",
+      "suburb": "ALICE SPRINGS",
+      "townPlanZoneCode": "CB    ",
+      "townPlanZoneDescription": "Central Business",
+      "region": 10,
+      "strategicFramework": {
+       "regionalLandUsePlan": "Alice Springs Regional Land Use Plan",
+       "subRegionalLandUsePlan": null,
+       "areaPlan": "Central Alice Springs Area Plan_"
+      },
+      "parcelOverlays": [
+       {
+        "id": "LSF2",
+        "type": "LSF - Land Subject to Flooding"
+       }
+      ]
+     }
+    ],
+    "documents": {},
+    "areaPlans": [
+     "Central Alice Springs Area Plan_"
+    ],
+    "regionalLandUsePlans": [
+     "Alice Springs Regional Land Use Plan"
+    ],
+    "subRegionalLandUsePlans": [
+     null
+    ],
+    "parcelOverlays": [
+     "LSF - Land Subject to Flooding"
+    ],
+    "proposedZones": [],
+    "pastoralApplication": false,
+    "exhibition": {
+     "formattedStartDate": "Friday, 27 November 2026",
+     "formattedFinishDate": "Friday, 11 December 2026"
+    },
+    "consentAuthority": {
+     "consentAuthority": "Alice Springs",
+     "consentAuthorityFormal": "Development Consent Authority (Alice Springs Division)"
+    },
+    "applicants": [],
+    "office": null
+   },
+   {
+    "id": 461063745,
+    "draftId": 125460548,
+    "applicationId": 125502932,
+    "applicationNumber": "PA2026/0449",
+    "variations": [],
+    "purpose": "Subdivision to create 2 lots",
+    "applicationType": "S",
+    "assessmentCategory": "Impact Assessment",
+    "projectOfficer": null,
+    "parcelDetails": [
+     {
+      "id": 1,
+      "parId": 10008009,
+      "landDescription": "Lot 08009 Town of Alice Springs",
+      "propertyName": null,
+      "streetNumber": 205,
+      "streetName": "ROSS",
+      "streetType": "HWY ",
+      "suburb": "ROSS",
+      "townPlanZoneCode": "RR    ",
+      "townPlanZoneDescription": "Rural Residential",
+      "region": 10,
+      "strategicFramework": {
+       "regionalLandUsePlan": "Alice Springs Regional Land Use Plan",
+       "subRegionalLandUsePlan": null,
+       "areaPlan": null
+      },
+      "parcelOverlays": [
+       {
+        "id": "CNV48102",
+        "type": "CNV - Clearing of Native Vegetation"
+       }
+      ]
+     }
+    ],
+    "documents": {},
+    "areaPlans": [
+     null
+    ],
+    "regionalLandUsePlans": [
+     "Alice Springs Regional Land Use Plan"
+    ],
+    "subRegionalLandUsePlans": [
+     null
+    ],
+    "parcelOverlays": [
+     "CNV - Clearing of Native Vegetation"
+    ],
+    "proposedZones": [],
+    "pastoralApplication": false,
+    "exhibition": {
+     "formattedStartDate": "Friday, 4 December 2026",
+     "formattedFinishDate": "Friday, 18 December 2026"
+    },
+    "consentAuthority": {
+     "consentAuthority": "Alice Springs",
+     "consentAuthorityFormal": "Development Consent Authority (Alice Springs Division)"
+    },
+    "applicants": [],
+    "office": null
+   },
+   {
+    "id": 546176508,
+    "draftId": 124656529,
+    "applicationId": 124656582,
+    "applicationNumber": "PA2026/0310",
+    "variations": [],
+    "purpose": "Proposed amendment to the NT Planning Scheme 2020 to introduce a new definition and requirements for 'supported accommodation' and amend the current definitions and requirements for 'dwelling-community residence' and 'residential care facility'",
+    "applicationType": "PS",
+    "assessmentCategory": "Not Applicable",
+    "projectOfficer": null,
+    "parcelDetails": [],
+    "documents": {},
+    "areaPlans": [],
+    "regionalLandUsePlans": [],
+    "subRegionalLandUsePlans": [],
+    "parcelOverlays": [],
+    "proposedZones": [],
+    "pastoralApplication": false,
+    "exhibition": {
+     "formattedStartDate": "Friday, 13 November 2026",
+     "formattedFinishDate": "Friday, 11 December 2026"
+    },
+    "consentAuthority": {
+     "consentAuthority": "Minister - Other",
+     "consentAuthorityFormal": "Minister for Lands, Planning and Environment"
+    },
+    "applicants": [],
+    "office": null
+   }
+  ]
+ },
+ "pastoral_current": {
+  "appTypes": [
+   {
+    "type": "PLC",
+    "description": "Pastoral Land Clearing",
+    "allAppCount": 0
+   },
+   {
+    "type": "NPU",
+    "description": "Non Pastoral Use",
+    "allAppCount": 0
+   }
+  ],
+  "currentNotices": []
+ },
+ "planning_archive": [
+  {
+   "id": 110177604,
+   "draftId": null,
+   "applicationId": 56027231,
+   "applicationNumber": "PA2009/0281",
+   "variations": [],
+   "purpose": "Relocation of kitchen area, new play area addition and new shade sturctures to an existing building",
+   "applicationType": "VE",
+   "assessmentCategory": null,
+   "projectOfficer": null,
+   "parcelDetails": [
+    {
+     "id": 110177605,
+     "parId": 55004129,
+     "landDescription": "Section 04129 Hundred of Bagot",
+     "propertyName": null,
+     "streetNumber": 20,
+     "streetName": "BATTEN",
+     "streetType": "RD  ",
+     "suburb": "MARRARA",
+     "townPlanZoneCode": "CP    ",
+     "townPlanZoneDescription": "Community Purpose",
+     "region": 20,
+     "strategicFramework": {
+      "regionalLandUsePlan": "Darwin Regional Land Use Plan",
+      "subRegionalLandUsePlan": null,
+      "areaPlan": null
+     },
+     "parcelOverlays": []
+    }
+   ],
+   "documents": {},
+   "areaPlans": [
+    null
+   ],
+   "regionalLandUsePlans": [
+    "Darwin Regional Land Use Plan"
+   ],
+   "subRegionalLandUsePlans": [
+    null
+   ],
+   "parcelOverlays": [],
+   "proposedZones": [],
+   "consentAuthority": {
+    "consentAuthority": "Minister - Darwin Urban",
+    "consentAuthorityFormal": "Minister for Infrastructure, Planning and Logistics"
+   },
+   "applicants": [
+    {
+     "name": "Example Applicant"
+    }
+   ],
+   "office": {
+    "contactNumber": "(08) 8999 6046",
+    "contactEmail": "das.ntg@nt.gov.au"
+   },
+   "pastoralApplication": false,
+   "exhibition": {
+    "formattedStartDate": "Tuesday, 2 March 2010",
+    "formattedFinishDate": "Friday, 19 March 2010"
+   }
+  },
+  {
+   "id": 110177484,
+   "draftId": null,
+   "applicationId": 53915632,
+   "applicationNumber": "PA2009/1301",
+   "variations": [],
+   "purpose": "Proposal to Introduce Area Plans and Planning Principles for AZRI (Arid Zone Research Site) & Blatherskite in Alice Springs & amend the Alice Springs Land Use Framework",
+   "applicationType": "PS",
+   "assessmentCategory": null,
+   "projectOfficer": null,
+   "parcelDetails": [],
+   "documents": {},
+   "areaPlans": [],
+   "regionalLandUsePlans": [],
+   "subRegionalLandUsePlans": [],
+   "parcelOverlays": [],
+   "proposedZones": [],
+   "pastoralApplication": false,
+   "exhibition": {
+    "formattedStartDate": "Friday, 27 November 2009",
+    "formattedFinishDate": "Friday, 19 February 2010"
+   },
+   "consentAuthority": {
+    "consentAuthority": "Minister - Other",
+    "consentAuthorityFormal": "Minister for Infrastructure, Planning and Logistics"
+   },
+   "applicants": [
+    {
+     "name": "Example Applicant"
+    }
+   ],
+   "office": {
+    "contactNumber": "(08) 8999 8963",
+    "contactEmail": "planning.ntg@nt.gov.au"
+   }
+  },
+  {
+   "id": 117643573,
+   "draftId": 116806424,
+   "applicationId": 117121980,
+   "applicationNumber": "PA2024/0002",
+   "variations": [],
+   "purpose": "Clearing of native vegetation for improved pasture for grazing and hay (1107.7ha).",
+   "applicationType": "D",
+   "assessmentCategory": "Impact Assessment",
+   "projectOfficer": null,
+   "parcelDetails": [
+    {
+     "id": 117643574,
+     "parId": 2255,
+     "landDescription": "N.T. Portion  02255",
+     "propertyName": null,
+     "streetNumber": 9120,
+     "streetName": "STUART",
+     "streetType": "HWY ",
+     "suburb": "ELSEY",
+     "townPlanZoneCode": "NOZONE",
+     "townPlanZoneDescription": "No town plan zone applies",
+     "region": 45,
+     "strategicFramework": {
+      "regionalLandUsePlan": null,
+      "subRegionalLandUsePlan": null,
+      "areaPlan": null
+     },
+     "parcelOverlays": []
+    }
+   ],
+   "documents": {
+    "PLN Supporting Documents": [
+     {
+      "id": 117122134,
+      "proposalId": 117121980,
+      "status": "ACTIVE",
+      "name": "NTP2255_Submitted_spatial_data_kmz.zip",
+      "category": "PLN Supporting Documents",
+      "url": "https://localhost/planning-notices-online/planningPopup/lta.dar.viewDocument/117121980?docId=117122134"
+     },
+     {
+      "id": 117122134,
+      "proposalId": 117121980,
+      "status": "ACTIVE",
+      "name": "NTP2255_Submitted_spatial_data_kmz.zip",
+      "category": "PLN Supporting Documents",
+      "url": "https://localhost/planning-notices-online/planningPopup/lta.dar.viewDocument/117121980?docId=117122134"
+     }
+    ]
+   },
+   "areaPlans": [
+    null
+   ],
+   "regionalLandUsePlans": [
+    null
+   ],
+   "subRegionalLandUsePlans": [
+    null
+   ],
+   "parcelOverlays": [],
+   "proposedZones": [],
+   "pastoralApplication": false,
+   "exhibition": {
+    "formattedStartDate": "Friday, 16 February 2024",
+    "formattedFinishDate": "Friday, 15 March 2024"
+   },
+   "consentAuthority": {
+    "consentAuthority": "Veg Clearing",
+    "consentAuthorityFormal": "Minister for Infrastructure, Planning and Logistics (Native Vegetation Assessment Panel)"
+   },
+   "applicants": [
+    {
+     "name": "Example Applicant"
+    }
+   ],
+   "office": {
+    "contactNumber": "(08) 8999 6046",
+    "contactEmail": "das.ntg@nt.gov.au"
+   }
+  },
+  {
+   "id": 121070093,
+   "draftId": 116806424,
+   "applicationId": 117121980,
+   "applicationNumber": "PA2024/0002",
+   "variations": [],
+   "purpose": "Clearing of native vegetation for non-irrigated improved pasture for hay and grazing (Jarra finger grass), and access tracks (984.2ha).",
+   "applicationType": "D",
+   "assessmentCategory": "Impact Assessment",
+   "projectOfficer": null,
+   "parcelDetails": [
+    {
+     "id": 121070094,
+     "parId": 2255,
+     "landDescription": "N.T. Portion  02255",
+     "propertyName": null,
+     "streetNumber": 9120,
+     "streetName": "STUART",
+     "streetType": "HWY ",
+     "suburb": "ELSEY",
+     "townPlanZoneCode": "NOZONE",
+     "townPlanZoneDescription": "No town plan zone applies",
+     "region": 45,
+     "strategicFramework": {
+      "regionalLandUsePlan": null,
+      "subRegionalLandUsePlan": null,
+      "areaPlan": null
+     },
+     "parcelOverlays": []
+    }
+   ],
+   "documents": {
+    "PLN Land Type Mapping": [
+     {
+      "id": 120796220,
+      "proposalId": 117121980,
+      "status": "ACTIVE",
+      "name": "ATTACHMENT 6 - Land type map V2.pdf",
+      "category": "PLN Land Type Mapping",
+      "url": "https://localhost/planning-notices-online/planningPopup/lta.dar.viewDocument/117121980?docId=120796220"
+     },
+     {
+      "id": 120796220,
+      "proposalId": 117121980,
+      "status": "ACTIVE",
+      "name": "ATTACHMENT 6 - Land type map V2.pdf",
+      "category": "PLN Land Type Mapping",
+      "url": "https://localhost/planning-notices-online/planningPopup/lta.dar.viewDocument/117121980?docId=120796220"
+     }
+    ]
+   },
+   "areaPlans": [
+    null
+   ],
+   "regionalLandUsePlans": [
+    null
+   ],
+   "subRegionalLandUsePlans": [
+    null
+   ],
+   "parcelOverlays": [],
+   "proposedZones": [],
+   "pastoralApplication": false,
+   "exhibition": {
+    "formattedStartDate": "Friday, 16 May 2025",
+    "formattedFinishDate": "Friday, 13 June 2025"
+   },
+   "consentAuthority": {
+    "consentAuthority": "Veg Clearing",
+    "consentAuthorityFormal": "Minister for Infrastructure, Planning and Logistics (Native Vegetation Assessment Panel)"
+   },
+   "applicants": [
+    {
+     "name": "Example Applicant"
+    }
+   ],
+   "office": {
+    "contactNumber": "(08) 8999 6046",
+    "contactEmail": "das.ntg@nt.gov.au"
+   }
+  },
+  {
+   "id": 110178027,
+   "draftId": 56534396,
+   "applicationId": 56535323,
+   "applicationNumber": "PA2010/0357",
+   "variations": [],
+   "purpose": "Subdivision and consolidation to create two lots",
+   "applicationType": "S",
+   "assessmentCategory": null,
+   "projectOfficer": null,
+   "parcelDetails": [
+    {
+     "id": 110178028,
+     "parId": 55004051,
+     "landDescription": "Section 04051 Hundred of Bagot",
+     "propertyName": null,
+     "streetNumber": 5,
+     "streetName": "LINKS",
+     "streetType": "RD  ",
+     "suburb": "MARRARA",
+     "townPlanZoneCode": "MZ    ",
+     "townPlanZoneDescription": "Multi Zone",
+     "region": 20,
+     "strategicFramework": {
+      "regionalLandUsePlan": "Darwin Regional Land Use Plan",
+      "subRegionalLandUsePlan": null,
+      "areaPlan": null
+     },
+     "parcelOverlays": []
+    },
+    {
+     "id": 110178029,
+     "parId": 55002651,
+     "landDescription": "Portion 02651 Hundred of Bagot",
+     "propertyName": null,
+     "streetNumber": 10,
+     "streetName": "SUNNINGDALE",
+     "streetType": "CT  ",
+     "suburb": "MARRARA",
+     "townPlanZoneCode": "      ",
+     "townPlanZoneDescription": "No value",
+     "region": 20,
+     "strategicFramework": {
+      "regionalLandUsePlan": null,
+      "subRegionalLandUsePlan": null,
+      "areaPlan": null
+     },
+     "parcelOverlays": []
+    }
+   ],
+   "documents": {
+    "PLN Dimensioned Plan": [
+     {
+      "id": 56534807,
+      "proposalId": 56535323,
+      "status": "ACTIVE",
+      "name": "img-4131051-0001plans.pdf",
+      "category": "PLN Dimensioned Plan",
+      "url": "https://localhost/planning-notices-online/planningPopup/lta.dar.viewDocument/56535323?docId=56534807"
+     },
+     {
+      "id": 56534807,
+      "proposalId": 56535323,
+      "status": "ACTIVE",
+      "name": "img-4131051-0001plans.pdf",
+      "category": "PLN Dimensioned Plan",
+      "url": "https://localhost/planning-notices-online/planningPopup/lta.dar.viewDocument/56535323?docId=56534807"
+     }
+    ]
+   },
+   "areaPlans": [
+    null
+   ],
+   "regionalLandUsePlans": [
+    null,
+    "Darwin Regional Land Use Plan"
+   ],
+   "subRegionalLandUsePlans": [
+    null
+   ],
+   "parcelOverlays": [],
+   "proposedZones": [],
+   "pastoralApplication": false,
+   "exhibition": {
+    "formattedStartDate": "Friday, 16 April 2010",
+    "formattedFinishDate": "Friday, 30 April 2010"
+   },
+   "consentAuthority": {
+    "consentAuthority": "Darwin",
+    "consentAuthorityFormal": "Development Consent Authority (Darwin Division)"
+   },
+   "applicants": [
+    {
+     "name": "Example Applicant"
+    }
+   ],
+   "office": {
+    "contactNumber": "(08) 8999 6046",
+    "contactEmail": "das.ntg@nt.gov.au"
+   }
+  }
+ ],
+ "pastoral_archive": [
+  {
+   "id": 110757031,
+   "draftId": null,
+   "applicationId": 110647163,
+   "applicationNumber": "PL2021/0002",
+   "variations": [],
+   "purpose": "clearing of native vegetation - simplified pastoral clearing application",
+   "applicationType": "PLC",
+   "assessmentCategory": null,
+   "projectOfficer": null,
+   "parcelDetails": [
+    {
+     "id": 110757032,
+     "parId": 1169,
+     "landDescription": "N.T. Portion  01169",
+     "propertyName": "CLARAVALE",
+     "streetNumber": 0,
+     "streetName": " ",
+     "streetType": "    ",
+     "suburb": "CLARAVALE",
+     "townPlanZoneCode": "NOZONE",
+     "townPlanZoneDescription": "No town plan zone applies",
+     "region": 60,
+     "strategicFramework": {
+      "regionalLandUsePlan": null,
+      "subRegionalLandUsePlan": null,
+      "areaPlan": null
+     },
+     "parcelOverlays": []
+    }
+   ],
+   "documents": {},
+   "areaPlans": [
+    null
+   ],
+   "regionalLandUsePlans": [
+    null
+   ],
+   "subRegionalLandUsePlans": [
+    null
+   ],
+   "parcelOverlays": [],
+   "proposedZones": [],
+   "pastoralApplication": true,
+   "exhibition": {
+    "formattedStartDate": "Friday, 16 July 2021",
+    "formattedFinishDate": "Friday, 30 July 2021"
+   },
+   "consentAuthority": {
+    "consentAuthority": "Pastoral Land Board",
+    "consentAuthorityFormal": "Development Consent Authority (Pastoral Land Board Division)"
+   },
+   "applicants": [
+    {
+     "name": "Example Applicant"
+    }
+   ],
+   "office": {
+    "contactNumber": "(08) 8999 6046",
+    "contactEmail": "das.ntg@nt.gov.au"
+   }
+  },
+  {
+   "id": 111188308,
+   "draftId": 110853764,
+   "applicationId": 110939558,
+   "applicationNumber": "PL2021/0003",
+   "variations": [],
+   "purpose": "Clearing 1078ha of native vegetation",
+   "applicationType": "PLC",
+   "assessmentCategory": null,
+   "projectOfficer": null,
+   "parcelDetails": [
+    {
+     "id": 111188309,
+     "parId": 9009408,
+     "landDescription": "N.T. Portion  06517",
+     "propertyName": "CONWAY",
+     "streetNumber": 13615,
+     "streetName": "CENTRAL ARNHEM",
+     "streetType": "RD  ",
+     "suburb": "FLYING FOX",
+     "townPlanZoneCode": "NOZONE",
+     "townPlanZoneDescription": "No town plan zone applies",
+     "region": 45,
+     "strategicFramework": {
+      "regionalLandUsePlan": null,
+      "subRegionalLandUsePlan": null,
+      "areaPlan": null
+     },
+     "parcelOverlays": []
+    }
+   ],
+   "documents": {
+    "PLN Other site data": [
+     {
+      "id": 111085931,
+      "proposalId": 110939558,
+      "status": "ACTIVE",
+      "name": "Slope wpts g94.zip",
+      "category": "PLN Other site data",
+      "url": "https://localhost/planning-notices-online/planningPopup/lta.dar.viewDocument/110939558?docId=111085931"
+     },
+     {
+      "id": 111085931,
+      "proposalId": 110939558,
+      "status": "ACTIVE",
+      "name": "Slope wpts g94.zip",
+      "category": "PLN Other site data",
+      "url": "https://localhost/planning-notices-online/planningPopup/lta.dar.viewDocument/110939558?docId=111085931"
+     }
+    ]
+   },
+   "areaPlans": [
+    null
+   ],
+   "regionalLandUsePlans": [
+    null
+   ],
+   "subRegionalLandUsePlans": [
+    null
+   ],
+   "parcelOverlays": [],
+   "proposedZones": [],
+   "pastoralApplication": true,
+   "exhibition": {
+    "formattedStartDate": "Friday, 10 September 2021",
+    "formattedFinishDate": "Friday, 8 October 2021"
+   },
+   "consentAuthority": {
+    "consentAuthority": "Pastoral Land Board",
+    "consentAuthorityFormal": "Development Consent Authority (Pastoral Land Board Division)"
+   },
+   "applicants": [
+    {
+     "name": "Example Applicant"
+    }
+   ],
+   "office": {
+    "contactNumber": "(08) 8999 6046",
+    "contactEmail": "das.ntg@nt.gov.au"
+   }
+  }
+ ]
+}
